@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | John Aynejian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #11151a;
+      --panel-2: #171c22;
+      --border: rgba(255,255,255,0.08);
+      --text: #f5f7fa;
+      --muted: #9ea7b3;
+      --accent: #c6a56a;
+      --max-width: 1200px;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #141920 0%, #0b0d10 55%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(11,13,16,0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .logo {
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d10;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(198,165,106,0.25);
+    }
+
+
+    .nav-inner,.nav-links{flex-wrap:wrap;gap:18px}
+    .nav-links a[aria-current]{color:var(--accent)}
+    main{padding:clamp(35px,6vw,78px) 0}
+    h1,h2{font-family:"Cormorant Infant",Georgia,serif;font-weight:500;line-height:1.04}
+    h1{font-size:clamp(52px,7vw,88px)}
+    h2{font-size:clamp(36px,4vw,54px);margin:12px 0 18px}
+    .intro{color:#bbc4cf;max-width:710px;margin:16px 0 36px;font-size:1.1rem}
+    article{display:grid;grid-template-columns:38% 1fr;overflow:hidden;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:28px}
+    figure{display:grid;place-items:center;background:#15394d}
+    svg{width:100%;display:block}
+    .copy{padding:clamp(22px,3.5vw,48px)}
+    .type,dt{color:var(--accent);font-weight:600;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+    .copy p,dd{color:#c0c9d3}
+    dl{margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:.93rem}
+    dt{padding-top:2px}
+    .btn{display:inline-block}
+    a:focus-visible{outline:3px solid white;outline-offset:4px}
+    footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}
+    @media(max-width:800px){article{grid-template-columns:1fr}svg{max-width:280px}.nav-inner{padding:15px 0}nav{position:static}.nav-links{gap:14px}dl{display:block}dd{margin-bottom:10px}}
+  </style>
+</head>
+<body>
+<nav aria-label="Site"><div class="container nav-inner">
+  <a class="logo" href="index.html">John Aynejian</a>
+  <div class="nav-links">
+    <a href="index.html">Profile</a>
+    <a href="portfolio.html" aria-current="page">Portfolio</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div></nav>
+<main class="container">
+  <h1>Portfolio</h1>
+  <p class="intro">I design training around decisions people make at work. These samples show how I introduce a task, demonstrate it and give learners a chance to practice.</p>
+  <article>
+    <figure><svg viewBox="0 0 330 275" aria-hidden="true"><rect width="330" height="275" rx="18" fill="#15394d"/><circle cx="238" cy="84" r="46" fill="#f1c977"/><path fill="#397474" d="M0 183L75 126 180 188 290 117 330 145V275H0Z"/><path fill="#afd9c9" d="M42 225V110H88V75H113V45H174V75H199V125H245V225Z"/><path stroke="#15394d" stroke-width="13" stroke-dasharray="13 12" d="M111 97h69M62 131h125M62 161h170M62 191h170"/><path d="M130 225V189a14 14 0 0128 0V225M0 224H330V275H0" fill="#102f42"/><path d="M22 237H135M172 237H300M72 252H249" stroke="#8acbbd" stroke-width="3"/></svg></figure>
+    <div class="copy">
+      <div class="type">Interactive eLearning &nbsp; / &nbsp; 6–8 minutes</div>
+      <h2>Understanding Deal Records</h2>
+      <p>Who should receive a hotel occupancy report request? Follow a fictional acquisition from opportunity to closed deal, then use linked records to find the right person at a second property.</p>
+      <dl>
+        <dt>Audience</dt><dd>New private equity analysts</dd>
+        <dt>Methods</dt><dd>Annotated walkthrough, guided practice, independent scenario and knowledge check</dd>
+        <dt>Job aid</dt><dd>Printable contact lookup guide included</dd>
+      </dl>
+      <a href="deal-records.html" target="_blank" rel="noopener" class="btn btn-primary" aria-label="Launch Sample: Understanding Deal Records (opens in a new tab)">Launch Sample ↗</a>
+    </div>
+  </article>
+  <!-- Add the next sample here as another article. -->
+</main>
+<footer class="container">© 2026 John Aynejian</footer>
+</body></html>

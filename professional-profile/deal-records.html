@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Understanding deal records | John Aynejian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f40;font:17px/1.62 system-ui,sans-serif;background:#faf9f5}main,nav{width:min(940px,92%);margin:auto}header{background:#102e40;color:white}nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:17px 0;font-size:15px}header a{color:#a5e7d5}header progress{width:100%;height:6px;display:block;accent-color:#40b799;border:0}progress::-webkit-progress-value{background:#40b799}progress::-webkit-progress-bar{background:#25495c}
+section{padding:36px 0}h1,h2{font:normal clamp(35px,5.5vw,60px)/1.08 Georgia;margin:14px 0 20px;letter-spacing:-1px}h2{font-size:clamp(28px,4vw,39px)}h3,p{margin:8px 0 16px}p{max-width:74ch}small,.tag{font-size:12px;color:#12695f;letter-spacing:1.4px;text-transform:uppercase;font-weight:750}button,select{background:white;color:#155857;padding:11px 16px;border:1px solid #b4c8c7;border-radius:7px;cursor:pointer;font:600 15px/1.4 system-ui;max-width:100%}button:hover{background:#e4f3ef}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cc740f;outline-offset:3px}button:disabled{opacity:.55;cursor:default}.primary{background:#09665d;color:white;border-color:transparent}.primary:hover{background:#10483f}.rail{display:flex;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #d2dcd7;gap:5px}.rail button{border:none;background:none;padding:8px 10px;color:#526572;font-size:14px}.rail button[aria-current=step]{color:white;background:#183c51}.hero{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:25px}svg{width:100%;height:auto}.box,.screen,details{background:white;border:1px solid #d2dfda;border-radius:12px;padding:22px;margin:18px 0}.screen{padding:0;overflow:hidden;box-shadow:0 7px 18px #173a5010;font-size:15px}.head{background:#183c51;color:white;padding:16px 20px}.head small{color:#a4e0d5}.head strong{display:block;font-size:20px}.inside{padding:18px}.tip,.reply:not(:empty){background:#e2f2ed;padding:15px 18px;border-left:4px solid #138475;margin:16px 0}.warn:not(:empty){background:#fff2d8;border-color:#c48525}.line{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;padding:12px 8px;border-bottom:1px solid #dee6e4;align-items:center}.line button{text-align:left}.mark{background:#fff3d4;outline:2px solid #d59224;border-radius:4px}.num{display:inline-block;border-radius:50%;background:#f3c464;color:#162f42;text-align:center;min-width:28px;margin-right:9px;font-weight:800}.chain{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.chain .box{margin:0}.chain b{display:block;font-size:19px}.chain p{margin:6px 0}.foot{border-top:1px solid #ccd9d5;padding:20px 0}.choice{display:block;margin:8px 0;width:100%;text-align:left}summary{cursor:pointer;font-weight:650}footer{font-size:14px;color:#536572;margin:30px 0}label{display:block;font-weight:650;margin:12px 0 4px}li{margin:8px 0}select{width:100%}.quiet{font-size:14px;color:#506574}.jump{border:0;padding:5px 0;text-decoration:underline;background:transparent}
+@media(max-width:680px){.hero,.chain{display:block}.hero svg{display:none}.chain .box{margin:10px 0}.inside,.box{padding:14px}.line{grid-template-columns:1.2fr 1fr;gap:6px;padding:10px 4px}.line button{padding:8px;font-size:14px}.rail button{font-size:13px;padding:6px}section{padding:22px 0}.head strong{font-size:17px}body{font-size:16px}}
+@media print{header,main>*:not(details),summary,button{display:none}details{border:none}details>div{display:block}}
+
+@media screen{
+.foot{position:sticky;bottom:0;background:#faf9f5;padding:12px 0;z-index:2;box-shadow:0 -6px 10px #172f4009}
+.foot .primary{margin-left:auto}
+.cue{background:#e0f1eb;border-left:4px solid #09665d;padding:12px 16px;margin:14px 0;font-size:16px}
+.cue b{display:block;color:#07574e}
+.watch{background:#fff2d6;border-color:#c48525}
+.target{outline:3px solid #d59426;outline-offset:2px;background:#fff7df}
+.screen button:not(.jump){text-decoration:underline;text-underline-offset:3px}
+#reply,.cue,button,select,details{scroll-margin-block:18px 110px}
+.foot .quiet{max-width:65%;font-weight:600}
+@media(max-width:570px){.foot button{padding:10px 9px;font-size:14px}.foot .quiet{font-size:13px}.foot{gap:5px}.rail button{padding:5px}.foot .primary{max-width:69%}}
+@media(max-height:450px){.foot{position:static}}
+}
+</style></head><body>
+<header><nav><b>John Aynejian &nbsp; / &nbsp; Learning portfolio</b><a href="https://www.aynejian.com/">Profile ↗</a></nav><progress id="progress" max="6" value="1" aria-label="Lesson position"></progress></header>
+<main><div id="rail" class="rail"></div><section id="lesson" tabindex="-1"></section><div class="bar foot" id="foot"></div>
+<details><summary>Quick reference · Finding the right contact</summary><div><small>John Aynejian · Fictional deal system</small><h2>Who handles this request?</h2>
+<ol><li><b>Verify the deal.</b> Match its ID and property name to the request. A different property can have a similar name.</li>
+<li><b>Identify the role.</b> For monthly occupancy reports, look for the operator. For distribution receipts, look for fund accounting at the buyer. For historical sale documents, start with the seller.</li>
+<li><b>Open Related organizations.</b> Read the role on the same row as the organization. Roles belong to a particular deal.</li>
+<li><b>Verify the connection.</b> On the organization record, match the deal ID under Related deals. Check the assignment for the reporting period.</li>
+<li><b>Confirm responsibility.</b> Open a contact and check the latest activity. If the task is unclear or the assignment has expired, verify with the deal owner before sending.</li></ol>
+<p><b>Record your handoff</b><br>Deal ID · Property · Organization and role · Contact · Evidence and date</p>
+<button onclick="window.print()">Print or save as PDF</button></div></details>
+<footer>Independent instructional design sample · All records and software screens are fictional. No employer data or live systems are used.</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const titles=['Start','Record types','Walkthrough','Guided practice','On your own','Knowledge check'];
+const jun={id:'002300211',name:'Juniper Quay Hotel',op:'OP-218',city:'Boston',orgs:[
+['Alder Sound Fund IV','Buyer','Theo Lin','Fund accountant','Oct 7 · Reconciles distributions received by the fund.'],
+['West Pier Holdings','Seller','Evan Reed','Transactions lead','June 30 · Delivered the closing archive to the buyer.'],
+['Quayline Hospitality','Operator','Priya Shah','General manager','Oct 5 · Confirmed she sends monthly occupancy and operating reports.']]};
+const ash={id:'002300284',name:'Ashford Square Hotel',op:'OP-303',city:'Chicago',orgs:[
+['West Pier Holdings','Operator','Daniel Ortiz','Property accountant','Nov 3 · Reviews invoices from hotel suppliers.'],
+['Ashford Square Partners','Seller','Nora Kim','Transactions lead','Sept 1 · Supplied historical sale documents.'],
+['Lake Alder Fund II','Buyer','Jo Bell','Fund accountant','Nov 4 · Confirmed responsibility for fund distributions.'],
+['West Pier Holdings','Operator','Rina Cole','Operations director','Nov 6 · Confirmed she provides monthly occupancy reports for this property.']]};
+let page=0,demo=0,stage=0,org=-1,person=-1,passed=false,choice=['',''],quiz=0;
+const btn=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>';
+const tip=t=>'<div class="tip">'+t+'</div>';
+const intro=(tag,h,p)=>'<small>'+tag+'</small><h2>'+h+'</h2><p>'+p+'</p>';
+const mark=(n,t)=>'<span class="num">'+n+'</span>'+t;
+function screen(d,body){return '<div class="screen"><div class="head"><small>Deals &nbsp; / &nbsp; '+d.id+' &nbsp; · &nbsp; Closed</small><strong>'+d.name+' · '+d.city+'</strong></div><div class="inside">'+body+'</div></div>'}
+function line(a,b,m=false){return '<div class="line '+(m?'mark':'')+'"><div>'+a+'</div><div>'+b+'</div></div>'}
+function rows(d,mode){return line('<b>Organization</b>','<b>Role in this deal</b>')+d.orgs.slice(0,3).map(([o,r],i)=>line(mode==='demo'?o:btn(o,'pickOrg('+i+')'),mode==='demo'&&i===2?mark(3,r):r,mode==='demo'&&i===2)).join('')}
+function start(){return '<div class="hero"><div><small>Private equity · New analysts · 6–8 min</small><h1>Understanding deal records</h1><p>Your manager needs last month’s occupancy report for a recently acquired hotel. The deal lists a buyer, a seller and an operator. Who should get the request?</p></div><svg viewBox="0 0 330 275" aria-hidden="true"><rect width="330" height="275" rx="18" fill="#15394d"/><circle cx="238" cy="84" r="46" fill="#f1c977"/><path fill="#397474" d="M0 183L75 126 180 188 290 117 330 145V275H0Z"/><path fill="#afd9c9" d="M42 225V110H88V75H113V45H174V75H199V125H245V225Z"/><path stroke="#15394d" stroke-width="13" stroke-dasharray="13 12" d="M111 97h69M62 131h125M62 161h170M62 191h170"/><path d="M130 225V189a14 14 0 0128 0V225M0 224H330V275H0" fill="#102f42"/><path d="M22 237H135M172 237H300M72 252H249" stroke="#8acbbd" stroke-width="3"/></svg></div><div class="box"><small>By the end you can</small><ol><li>Trace an acquisition from its original opportunity to the closed deal.</li><li>Verify which company manages a particular hotel.</li><li>Use a contact’s activity history to support your choice.</li></ol></div>'}
+function types(){return intro('The business process','How the records fit together','A fund buys a hotel and hires another company to run it. The same transaction appears in several places because each record answers a different question.')+'<div class="chain">'+[
+['1 · Pipeline','What are we considering?','The hospitality pipeline groups potential purchases by stage, from initial review to closing.'],
+['2 · Opportunity','Which purchase?','OP-218 tracks the proposed Juniper Quay purchase. When the acquisition closes, this system links it to deal 002300211.'],
+['3 · Deal','Who is involved?','The deal records the purchase. Each linked organization has a role. The buyer owns the investment, the seller transferred it and the operator runs the hotel.'],
+['4 · Contact and activity','Who does the work?','A contact is a person at an organization. An activity records an interaction, such as a call confirming who sends reports.']].map(x=>'<div class="box"><small>'+x[0]+'</small><b>'+x[1]+'</b><p>'+x[2]+'</p></div>').join('')+'</div>'+tip('<b>Why the role matters</b><br>West Pier Holdings can sell one property and manage another. Always read its role on the deal you are working on.')}
+function show(){
+let scenes=[
+['Find the original opportunity','Open the hospitality pipeline. Match the property name and check the outcome. The annex is a separate proposal.', '<b>Hospitality pipeline</b>'+line(mark(1,'OP-218 · Juniper Quay Hotel'),'Closed won → 002300211',true)+line('OP-281 · Juniper Quay Annex','Due diligence')],
+['Verify the deal','Follow the deal link on OP-218. Check the property and ID before opening Related organizations. The purchase price alone cannot tell you who runs the hotel.',line('Original opportunity','OP-218')+line('Purchase price','$84,000,000')+line(mark(2,'Related organizations'),'3 records →',true)],
+['Read across the row','The operator handles hotel operations. Read across from Operator to Quayline Hospitality. West Pier is the seller on this deal.',rows(jun,'demo')],
+['Check the reverse link','Open Quayline Hospitality. Under Related deals, the same deal ID and role confirm you are looking at the right assignment. Now open the contact.', '<b>Organization · Quayline Hospitality</b><p>Related deals</p>'+line(mark(4,'002300211 · Juniper Quay Hotel'),'Operator · Since July 1',true)+line('Contacts','Priya Shah →')],
+['Verify the responsibility','The job title makes Priya a plausible choice. The October 5 call confirms that she actually sends this report.', '<b>Priya Shah · General manager</b><p>Quayline Hospitality</p>'+line(mark(5,'Oct 5 · Phone call'),'Confirmed she sends monthly occupancy and operating reports.',true)]];
+let [h,p,b]=scenes[demo];return intro('Annotated walkthrough · '+(demo+1)+' of 5',h,p)+'<div class="cue watch"><b>Watch · Example '+(demo+1)+' of 5</b>Read the highlighted row. This screen is view-only. '+(demo<4?'Use Next below to see what opens.':'Select Start guided practice below to try it yourself.')+'</div>'+screen(jun,b)}
+function pickOrg(i){
+if(page===3&&i!==2){reply(i===0?'The buyer owns the investment. Look for the company that runs daily operations.':'The seller transferred the property. Find the company currently responsible for operations.',false);return}
+org=i;person=-1;stage=2;recordStep()}
+function openStage(s,i=-1){stage=s;person=i;recordStep()}
+function recordStep(){render();let c=$('cue');if(c){c.tabIndex=-1;c.focus({preventScroll:true});c.scrollIntoView({block:'start'})}}
+function practice(){
+let guided=page===3,d=guided?jun:ash;
+let help=['Select Related organizations to see who is attached to this deal.','Find Operator in the role column. Select the company on that same row.','Match the deal ID under Related deals, then select Priya Shah to check her recent activity.','Read the October 5 activity. Select the evidence that confirms who sends the report.'];
+let body=stage?btn('← Deal overview','openStage(0)','jump')+' &nbsp; ':'';
+if(stage>1)body+=btn('All organizations','openStage(1)','jump');
+if(stage===0)body+=line('Original opportunity',d.op)+line('Reporting month',guided?'September 2026':'October 2026')+btn('Related organizations →','openStage(1)','primary');
+if(stage===1)body+='<h3>Related organizations</h3>'+rows(d,'practice');
+if(stage===2){let [o,r]=d.orgs[org];body+='<h3>'+o+'</h3><b>Related deals</b>'+line(d.id+' · '+d.name,r);
+if(o==='West Pier Holdings')body+=line('002300211 · Juniper Quay Hotel','Seller');
+body+='<h3>Contacts for this deal</h3>'+d.orgs.map((a,i)=>a[0]===o?line(btn(a[2],'openStage(3,'+i+')'),a[3]):'').join('')}
+if(stage===3){let [o,r,c,t,a]=d.orgs[person];body+='<h3>'+c+'</h3>'+t+' · '+btn(o,'openStage(2)','jump')+'<p><b>Latest activity</b><br>'+a+'</p>'}
+let independent=['Open Related organizations to begin. After reviewing the records, complete the handoff below.','Select an organization to inspect its role and contacts.','Select a contact to read their latest activity.','Compare another contact by selecting the company name, or complete both fields below and select Check handoff.'];
+let prompt=passed?'':'<div class="cue" id="cue"><b>'+(guided?'Your turn · Step '+(stage+1)+' of 4':'Explore the record')+'</b>'+(guided?help[stage]:independent[stage])+'</div>';
+if(guided&&!passed&&stage<3){
+let target=['openStage(1)','pickOrg(2)','openStage(3,2)'][stage];
+body=body.replace('onclick="'+target+'"','data-guide="yes" onclick="'+target+'"').replace(/class="[^"]*" data-guide/,'class="target" data-guide')}
+
+let ask=guided?(stage===3?btn('Her company name resembles the hotel name.','guide(false)','choice')+btn('Her activity confirms she sends the reports.','guide(true)','choice'):''):'<div class="box"><b>Submit your handoff</b>'+['Organization','Contact'].map((label,k)=>'<label for="s'+k+'">'+label+'</label><select id="s'+k+'" onchange="choice['+k+']=this.value"><option value="">Choose…</option>'+[...new Set(ash.orgs.map(a=>a[k*2]))].sort().map(v=>'<option '+(choice[k]===v?'selected':'')+'>'+v+'</option>').join('')+'</select>').join('')+'<p>'+btn('Check handoff','check()','primary')+'</p></div>';
+return intro(guided?'Guided practice':'Independent practice',guided?'Find the reporting contact':'A different hotel, a new request',guided?'Follow the highlighted buttons in the Juniper Quay record. Then choose the evidence for your decision.':'Find the person responsible for the October occupancy report at Ashford Square Hotel. Explore the records and submit the organization and contact.')+prompt+(passed?'':screen(d,body))+(passed?tip(guided?'Correct. The activity confirms Priya Shah at Quayline Hospitality sends the report.':'Correct. West Pier operates Ashford Square. Rina Cole confirmed her reporting role on November 6. Daniel Ortiz handles invoices.') :ask)+'<div id="reply" role="status"></div>'}
+function reply(t,ok){$('reply').className=ok?'reply':'reply warn';$('reply').textContent=t;$('reply').scrollIntoView({block:'nearest'})}
+function guide(ok){if(ok){passed=true;refresh()}else reply('A shared word in two names does not prove responsibility. Check the most recent call.',false)}
+function check(){if(!choice[0]||!choice[1])return reply('Choose both an organization and a contact.',false);
+if(choice[0]!==ash.orgs[0][0])return reply('Check the role for Ashford Square. Who operates this property?',false);
+if(choice[1]!==ash.orgs[3][2])return reply('The organization is correct. Compare its contacts’ activities for the month in question.',false);
+passed=true;refresh()}
+const qs=[
+['Which record connects the purchase proposal to the completed acquisition?',['The operator’s contact record','The original opportunity with a linked deal ID','The seller’s latest phone call'],1,'The opportunity tracks the proposal and links to the deal at closing.'],
+['West Pier appears on two deals. How do you know which hotel it operates?',['Match the deal ID and read the role on that row','Choose the property it sold','Use its organization name'],0,'Roles are specific to each deal. West Pier sold Juniper Quay and operates Ashford Square.'],
+['Two contacts work for the operator. Which evidence best identifies the reporting contact?',['The most senior job title','The first contact listed','A recent activity confirming that responsibility'],2,'A dated activity connects a person to the specific task. Verify unclear assignments with the deal owner.']];
+function test(){if(quiz===3)return intro('Course complete · 3 of 3 correct after practice','You’re ready to make the handoff','Verify the deal, match the organization’s role and confirm the person’s responsibility.')+tip('Example handoff · 002300284, Ashford Square Hotel. Send the October occupancy request to Rina Cole at West Pier Holdings, the operator. Confirmed in the November 6 activity.')+'<p>Select Quick reference below to print a copy for your desk.</p>';
+let q=qs[quiz];return intro('Knowledge check · '+(quiz+1)+' of 3',q[0],'Select one answer. If you miss it, read the feedback and try again.')+q[1].map((a,i)=>btn(a,'answer('+i+')','choice')).join('')+'<div role="status" id="reply"></div>'}
+function answer(i){if(passed)return;let q=qs[quiz];passed=i===q[2];reply((passed?'Correct. ':'Try again. ')+q[3],passed);foot();if(passed)document.querySelectorAll('.choice').forEach(b=>b.disabled=true)}
+function foot(){
+const labels=['Start course →','Watch the walkthrough →',['Next · Deal overview →','Next · Organizations →','Next · Verify the link →','Next · Contact activity →','Start guided practice →'][demo],'Try a new deal →','Start knowledge check →',quiz===3?'Restart course':quiz===2?'See results →':'Next question →'];
+let cue=page===3?['Select Related organizations','Select the operator','Open the contact','Choose the evidence'][stage]:page===4?['Open the organizations','Explore a company','Read a contact record','Complete the handoff'][stage]:'Choose an answer';
+let lock=(page===3||page===4||page===5&&quiz<3)&&!passed;
+$('foot').innerHTML=(page?btn('← Back','back()'):'')+(lock?'<span class="quiet">'+cue+'</span>':btn(labels[page],'next()','primary'))}
+function render(){ $('rail').innerHTML=titles.map((t,i)=>'<button aria-current="'+(page===i?'step':'false')+'" onclick="if(page!=='+i+')go('+i+')">'+(i+1)+' · '+t+'</button>').join('');
+$('progress').value=page+1;$('lesson').innerHTML=[start,types,show,practice,practice,test][page]();foot()}
+function go(i){page=i;stage=demo=quiz=0;org=person=-1;passed=false;choice=['',''];refresh()}
+function refresh(){render();$('lesson').focus({preventScroll:true});$('rail').scrollIntoView()}
+function back(){if((page===3||page===4)&&stage&&!passed){openStage(stage-1);return}
+if(page===3&&!stage){page=2;demo=4;passed=false;refresh();return}
+if(page===2&&demo){demo--;refresh()}else if(page===5&&quiz){quiz--;passed=false;refresh()}else go(page-1)}
+function next(){if(page===2&&demo<4){demo++;refresh()}else if(page===5&&quiz<3){quiz++;passed=false;refresh()}else go((page+1)%6)}
+render()
+</script></body></html>
