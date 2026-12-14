@@ -90,6 +90,24 @@
       color: var(--text);
     }
 
+    .nav-links {
+  align-items: center;
+}
+
+.nav-links a.portfolio-link {
+  background: var(--accent);
+  color: #0b0d10;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.nav-links a.portfolio-link:hover {
+  background: #dfbf85;
+  color: #0b0d10;
+  transform: translateY(-2px);
+}
+
     .hero {
       padding: 60px 0 120px;
       position: relative;
@@ -474,9 +492,9 @@
 
       <div class="nav-links">
         <a href="#experience">Experience</a>
-        <a href="portfolio.html">Portfolio</a>
         <a href="#expertise">Expertise</a>
         <a href="#contact">Contact Information</a>
+        <a href="portfolio.html" class="portfolio-link">Portfolio</a>
       </div>
     </div>
   </nav>
